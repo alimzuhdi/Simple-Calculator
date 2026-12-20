@@ -12,10 +12,22 @@ let display = "";
 numbers.forEach((num) => {
     num.addEventListener('click', (event) => {
         if (operator === "") {
-            firstNum += num.textContent;
+            //check if user input zero first
+            if (firstNum === "" && num.textContent === "0") {
+                firstNum = "";
+            }
+            else {
+                firstNum += num.textContent;
+            }
         }
         else {
-            secondNum += num.textContent;
+            //check if user input zero first
+            if (secondNum === "" && num.textContent === "0") {
+                secondNum = "";
+            }
+            else {
+                secondNum += num.textContent;
+            }
         }
         input.value = firstNum + " " + operator + " " + secondNum;
         console.log(firstNum, operator, secondNum);
@@ -24,25 +36,31 @@ numbers.forEach((num) => {
 
 operators.forEach((opr) => {
     opr.addEventListener('click', (event) => {
-        if (opr.textContent === "+") {
-            operator = opr.textContent;
-            input.value += operator;
+        //check if user input operator first
+        if (firstNum === "") {
+            operator = "";
         }
-        else if (opr.textContent === "-") {
-            operator = opr.textContent;
-            input.value += operator;
-        }
-        else if (opr.textContent === "÷") {
-            operator = opr.textContent;
-            input.value += operator;
-        }
-        else if (opr.textContent === "×") {
-            operator = opr.textContent;
-            input.value += operator;
-        }
-        else if (opr.textContent === "=") {
-            console.log(operate(operator, firstNum, secondNum));
-            input.value = operate(operator, firstNum, secondNum);
+        else {
+            if (opr.textContent === "+") {
+                operator = opr.textContent;
+                input.value += operator;
+            }
+            else if (opr.textContent === "-") {
+                operator = opr.textContent;
+                input.value += operator;
+            }
+            else if (opr.textContent === "÷") {
+                operator = opr.textContent;
+                input.value += operator;
+            }
+            else if (opr.textContent === "×") {
+                operator = opr.textContent;
+                input.value += operator;
+            }
+            else if (opr.textContent === "=") {
+                console.log(operate(operator, firstNum, secondNum));
+                input.value = operate(operator, firstNum, secondNum);
+            }
         }
         console.log(operator);
     })
@@ -51,7 +69,11 @@ operators.forEach((opr) => {
 buttons.forEach((btn) => {
     btn.addEventListener('click', (event) => {
         if (btn.textContent === "C") {
-            location.reload();
+            firstNum = "";
+            secondNum = "";
+            operator = "";
+            result = 0;
+            input.value = "0";
         }
     })
 })
