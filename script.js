@@ -26,19 +26,19 @@ operators.forEach((opr) => {
     opr.addEventListener('click', (event) => {
         if (opr.textContent === "+") {
             operator = opr.textContent;
-            input.value +=operator;
+            input.value += operator;
         }
         else if (opr.textContent === "-") {
             operator = opr.textContent;
-            input.value +=operator;
+            input.value += operator;
         }
         else if (opr.textContent === "÷") {
             operator = opr.textContent;
-            input.value +=operator;
+            input.value += operator;
         }
         else if (opr.textContent === "×") {
             operator = opr.textContent;
-            input.value +=operator;
+            input.value += operator;
         }
         else if (opr.textContent === "=") {
             console.log(operate(operator, firstNum, secondNum));

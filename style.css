@@ -14,7 +14,10 @@
 }
 
 .input-bar input{
-    font-size: large;
+    border-radius: 15px;
+    border-width: 1px;
+    padding-inline: 10px;
+    font-size: medium;
 }
 
 .buttons-wrapper{
