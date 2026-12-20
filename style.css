@@ -1,0 +1,28 @@
+.wrapper{
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    margin-inline: auto;
+}
+
+.input-bar{
+    display: flex;
+    align-self: center;
+    justify-content: center;
+    width: 215px;
+    height: 30px;
+}
+
+.input-bar input{
+    font-size: large;
+}
+
+.buttons-wrapper{
+    display: block;
+}
+
+.calc-button{
+    width: 43px;
+    height:40px;
+    margin: 5px;
+}
