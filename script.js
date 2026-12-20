@@ -30,39 +30,70 @@ numbers.forEach((num) => {
             }
         }
         input.value = firstNum + " " + operator + " " + secondNum;
-        console.log(firstNum, operator, secondNum);
+        console.log(firstNum, operator, secondNum, result);
     });
 });
 
 operators.forEach((opr) => {
     opr.addEventListener('click', (event) => {
+
         //check if user input operator first
         if (firstNum === "") {
             operator = "";
         }
         else {
-            if (opr.textContent === "+") {
-                operator = opr.textContent;
-                input.value += operator;
+            if (secondNum === "" && result === 0) {
+                if (opr.textContent === "+") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "-") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "÷") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "×") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "=") {
+                    console.log(operate(operator, firstNum, secondNum), result);
+                    input.value = operate(operator, firstNum, secondNum);
+                    console.log(result);
+                }
             }
-            else if (opr.textContent === "-") {
-                operator = opr.textContent;
-                input.value += operator;
+            else if (secondNum !== "" && result === 0) {
+                if (opr.textContent === "+") {
+                    firstNum = String(operate(operator, firstNum, secondNum));
+                    secondNum = "";
+                    result = 0;
+                    console.log(firstNum);
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "-") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "÷") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "×") {
+                    operator = opr.textContent;
+                    input.value += operator;
+                }
+                else if (opr.textContent === "=") {
+                    console.log(operate(operator, firstNum, secondNum), result);
+                    input.value = operate(operator, firstNum, secondNum);
+                    result = 0;
+                }
             }
-            else if (opr.textContent === "÷") {
-                operator = opr.textContent;
-                input.value += operator;
-            }
-            else if (opr.textContent === "×") {
-                operator = opr.textContent;
-                input.value += operator;
-            }
-            else if (opr.textContent === "=") {
-                console.log(operate(operator, firstNum, secondNum));
-                input.value = operate(operator, firstNum, secondNum);
-            }
+            console.log(operator);
         }
-        console.log(operator);
     })
 })
 
