@@ -17,8 +17,8 @@ numbers.forEach((num) => {
                 firstNum = "0";
             }
             else {
-                if (firstNum === "0" && num.textContent === "0") {
-                    firstNum = "0";
+                if (firstNum === "0") {
+                    firstNum = num.textContent;
                 }
                 else {
                     firstNum += num.textContent;
@@ -31,7 +31,12 @@ numbers.forEach((num) => {
                 secondNum = "0";
             }
             else {
-                secondNum += num.textContent;
+                if (secondNum === "0") {
+                    secondNum = num.textContent;
+                }
+                else {
+                    secondNum += num.textContent;
+                }
             }
         }
         input.value = firstNum + operator + secondNum;
@@ -57,6 +62,7 @@ operators.forEach((opr) => {
                     opr.textContent === "-" ||
                     opr.textContent === "÷" ||
                     opr.textContent === "×") {
+
                     operator = opr.textContent;
                     input.value += operator;
                 }
@@ -105,8 +111,8 @@ buttons.forEach((btn) => {
             result = 0;
             input.value = "0";
         }
-        else if (btn.id === "backspace"){
-            input.value = input.value.slice(0 , -1);
+        else if (btn.id === "backspace") {
+            input.value = input.value.slice(0, -1);
         }
     })
 })
