@@ -1,3 +1,7 @@
 foreach button => 
 btn addeventlistener (click)
 print btn textcontent
+
+click 
+
+if secondNum != "" -> 
