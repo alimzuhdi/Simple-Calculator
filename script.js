@@ -13,14 +13,16 @@ numbers.forEach((num) => {
     num.addEventListener('click', (event) => {
         if (operator === "") {
             //check if user input zero first
-            if (firstNum === "" && num.textContent === "0") {
+            if (firstNum === "" && (num.textContent === "0" || num.textContent === ".")) {
                 firstNum = "0";
             }
             else {
+                //check if input has zero and decimal separator in front
                 if (firstNum === "0" && num.textContent !== ".") {
                     firstNum = num.textContent;
                 }
                 else {
+                    //avoid user input multiple decimal separator
                     if (firstNum.includes(".") && num.textContent === "."){
                         firstNum.replace("." , ".");
                     }
@@ -32,14 +34,16 @@ numbers.forEach((num) => {
         }
         else {
             //check if user input zero first
-            if (secondNum === "" && num.textContent === "0") {
+            if (secondNum === "" && (num.textContent === "0" || num.textContent === ".")) {
                 secondNum = "0";
             }
             else {
+                //check if input has zero and decimal separator in front
                 if (secondNum === "0" && num.textContent !== ".") {
                     secondNum = num.textContent;
                 }
                 else {
+                    //avoid user input multiple decimal separator
                     if (secondNum.includes(".") && num.textContent === "."){
                         secondNum.replace("." , ".");
                     }
@@ -63,7 +67,7 @@ operators.forEach((opr) => {
             input.value = "Invalid Input";
             setTimeout(() => {
                 input.style.color = "";
-                input.value = "0";
+                input.value = "";
             }, 1000);
         }
         else {
@@ -74,7 +78,7 @@ operators.forEach((opr) => {
                     opr.textContent === "×") {
 
                     operator = opr.textContent;
-                    input.value += operator;
+                    input.value = firstNum + operator;
                 }
                 else {
                     console.log(operate(operator, firstNum, secondNum), result);
@@ -86,6 +90,7 @@ operators.forEach((opr) => {
                     console.log(result);
                 }
             }
+            //calculate first if user input operator after first pair
             else if (secondNum !== "" && result === 0) {
                 if (opr.textContent === "+" ||
                     opr.textContent === "-" ||
@@ -119,7 +124,7 @@ buttons.forEach((btn) => {
             secondNum = "";
             operator = "";
             result = 0;
-            input.value = "0";
+            input.value = "";
         }
         else if (btn.id === "backspace") {
             input.value = input.value.slice(0, -1);
