@@ -1,22 +1,26 @@
+*{
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
 .wrapper{
     display: flex;
     flex-direction: column;
     align-content: center;
-    margin-inline: auto;
 }
 
-.input-bar{
+.input-wrapper{
     display: flex;
     align-self: center;
     justify-content: center;
-    width: 215px;
+    width: 230px;
     height: 30px;
 }
 
-.input-bar input{
+.input-wrapper input{
     border-radius: 15px;
-    border-width: 1px;
-    padding-inline: 10px;
+    border-width: 0px;
+    padding-inline: 20px;
+    background-color: #e6e6e6;
     font-size: medium;
 }
 
@@ -28,4 +32,11 @@
     width: 43px;
     height:40px;
     margin: 5px;
+    border-width: 0px;
+    border-radius: 20px;
+    background-color: #e6e6e6;
+}
+
+.calc-button:hover{
+    background-color:cornflowerblue;
 }
