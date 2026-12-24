@@ -17,11 +17,16 @@ numbers.forEach((num) => {
                 firstNum = "0";
             }
             else {
-                if (firstNum === "0") {
+                if (firstNum === "0" && num.textContent !== ".") {
                     firstNum = num.textContent;
                 }
                 else {
-                    firstNum += num.textContent;
+                    if (firstNum.includes(".") && num.textContent === "."){
+                        firstNum.replace("." , ".");
+                    }
+                    else{
+                        firstNum += num.textContent;
+                    }
                 }
             }
         }
@@ -31,11 +36,16 @@ numbers.forEach((num) => {
                 secondNum = "0";
             }
             else {
-                if (secondNum === "0") {
+                if (secondNum === "0" && num.textContent !== ".") {
                     secondNum = num.textContent;
                 }
                 else {
-                    secondNum += num.textContent;
+                    if (secondNum.includes(".") && num.textContent === "."){
+                        secondNum.replace("." , ".");
+                    }
+                    else{
+                        secondNum += num.textContent;
+                    }
                 }
             }
         }
@@ -119,16 +129,16 @@ buttons.forEach((btn) => {
 
 function operate(operator, firstNum, secondNum) {
     if (operator === "+") {
-        result = parseInt(firstNum) + parseInt(secondNum);
+        result = parseFloat(firstNum) + parseFloat(secondNum);
     }
     else if (operator === "-") {
-        result = parseInt(firstNum) - parseInt(secondNum);
+        result = parseFloat(firstNum) - parseFloat(secondNum);
     }
     else if (operator === "÷") {
-        result = parseInt(firstNum) / parseInt(secondNum);
+        result = parseFloat(firstNum) / parseFloat(secondNum);
     }
     else if (operator === "×") {
-        result = parseInt(firstNum) * parseInt(secondNum);
+        result = parseFloat(firstNum) * parseFloat(secondNum);
     }
     else {
         result = 0;
