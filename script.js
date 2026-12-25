@@ -115,6 +115,16 @@ operators.forEach((opr) => {
             console.log(operator);
         }
     })
+    opr.addEventListener('mouseenter', () => {
+        if(opr.textContent === "="){
+            opr.style.backgroundColor = "#14520b";
+        }
+    })
+    opr.addEventListener('mouseleave', () => {
+        if(opr.textContent === "="){
+            opr.style.backgroundColor = "#228215";
+        }
+    })
 })
 
 buttons.forEach((btn) => {
@@ -127,7 +137,18 @@ buttons.forEach((btn) => {
             input.value = "";
         }
         else if (btn.id === "backspace") {
-            input.value = input.value.slice(0, -1);
+            if (firstNum !== "" && operator === "" && secondNum === "") {
+                firstNum = firstNum.slice(0, -1);
+                input.value = firstNum
+            }
+            else if (firstNum !== "" && operator !== "" && secondNum === "") {
+                operator = "";
+                input.value = firstNum + operator;
+            }
+            else {
+                secondNum = secondNum.slice(0 , -1);
+                input.value = firstNum + operator + secondNum;
+            }
         }
     })
 })
