@@ -2,10 +2,14 @@
     font-family: "Lucida Console", "Courier New", monospace;
 }
 
+body{
+    background-color: #e6e6e6;
+}
+
 .wrapper{
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     border: 1px solid black;
-    border-radius: 10px;
+    border-radius: 18px;
     display: flex;
     flex-direction: column;
     align-content: center;
@@ -29,7 +33,10 @@
     padding-inline: 20px;
     background-color: #e6e6e6;
     font-size: medium;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+button:active{
+    transform: translateY(4px);
 }
 
 .buttons-wrapper{
@@ -53,6 +60,7 @@
     border-width: 0px;
     border-radius: 20px;
     background-color: #e6e6e6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .calc-button:hover{
