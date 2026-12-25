@@ -36,7 +36,7 @@ body{
 }
 
 button:active{
-    transform: translateY(4px);
+    transform: scale(0.95);
 }
 
 .buttons-wrapper{

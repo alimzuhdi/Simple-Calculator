@@ -67,7 +67,7 @@ operators.forEach((opr) => {
             input.value = "Invalid Input";
             setTimeout(() => {
                 input.style.color = "";
-                input.value = "";
+                input.value = "Enter value";
             }, 1000);
         }
         else {
@@ -134,7 +134,7 @@ buttons.forEach((btn) => {
             secondNum = "";
             operator = "";
             result = 0;
-            input.value = "";
+            input.value = "Enter value";
         }
         else if (btn.id === "backspace") {
             if (firstNum !== "" && operator === "" && secondNum === "") {
